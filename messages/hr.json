@@ -259,8 +259,8 @@
       "missingLabel": "Nedostaje",
       "attachLabel": "Odaberite iz novčanika",
       "attach": "Priloži",
-      "detach": "Ukloni",
-      "detachNamed": "Ukloni {name}",
+      "detach": "Odvoji",
+      "detachNamed": "Odvoji {name} od ovog koraka",
       "addToWallet": "Dodajte ga u novčanik"
     },
     "waiting": {

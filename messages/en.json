@@ -259,8 +259,8 @@
       "missingLabel": "Missing",
       "attachLabel": "Pick from your wallet",
       "attach": "Attach",
-      "detach": "Remove",
-      "detachNamed": "Remove {name}",
+      "detach": "Detach",
+      "detachNamed": "Detach {name} from this step",
       "addToWallet": "Add it to your wallet"
     },
     "waiting": {
