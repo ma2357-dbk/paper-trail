@@ -299,7 +299,8 @@
       "reset": "Vrati na nije započeto",
       "rejected": "Odbijeno je",
       "rejectedLabel": "Što je ured rekao?",
-      "rejectedPlaceholder": "npr. na ugovoru nedostaje pečat"
+      "rejectedPlaceholder": "npr. na ugovoru nedostaje pečat",
+      "submitBlocked": "Priložite {missing, plural, one {# dokument koji nedostaje} few {# dokumenta koja nedostaju} other {# dokumenata koji nedostaju}} pod „Što ponijeti” prije predaje."
     },
     "corrections": {
       "heading": "Nedavne ispravke",

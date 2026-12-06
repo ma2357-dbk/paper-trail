@@ -262,7 +262,12 @@ async function StepContent({ params }: PageProps<"/[locale]/journeys/[journeyId]
           )}
           {(status === "IN_PROGRESS" || status === "REJECTED") && (
             <>
-              <StatusForm stepId={step.id} status="SUBMITTED" label={status === "REJECTED" ? t("actions.resubmit") : t("actions.submitted")} />
+              <StatusForm
+                stepId={step.id}
+                status="SUBMITTED"
+                label={status === "REJECTED" ? t("actions.resubmit") : t("actions.submitted")}
+                disabled={readyTypes.length < requiredTypes.length}
+              />
               <StatusForm stepId={step.id} status="DONE" label={t("actions.done")} variant="secondary" />
             </>
           )}
@@ -272,6 +277,11 @@ async function StepContent({ params }: PageProps<"/[locale]/journeys/[journeyId]
             <StatusForm stepId={step.id} status="NOT_STARTED" label={t("actions.reset")} variant="secondary" />
           )}
         </div>
+        {(status === "IN_PROGRESS" || status === "REJECTED") && readyTypes.length < requiredTypes.length && (
+          <p role="status" className="text-sm text-amber-950">
+            {t("actions.submitBlocked", { missing: requiredTypes.length - readyTypes.length })}
+          </p>
+        )}
         {status === "SUBMITTED" && (
           <form action={setStepStatus} className={`${ui.card} flex flex-col gap-2`}>
             <input type="hidden" name="stepId" value={step.id} />
