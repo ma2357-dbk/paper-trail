@@ -25,9 +25,21 @@ export async function setStepStatus(formData: FormData) {
 
   const step = await prisma.step.findUnique({
     where: { id: stepId },
-    include: { journey: { select: { id: true, countryCode: true } }, stepTemplate: true },
+    include: {
+      journey: { select: { id: true, countryCode: true } },
+      stepTemplate: { include: { requirements: { select: { documentTypeId: true } } } },
+      attachments: { include: { document: { select: { documentTypeId: true } } } },
+    },
   });
   if (!step) return;
+  if (status === "SUBMITTED") {
+    const missing = step.stepTemplate.requirements.some(
+      (r) => !step.attachments.some((a) => a.document.documentTypeId === r.documentTypeId),
+    );
+    if (missing) {
+      redirect({ href: stepHref(step.journeyId, stepId, "req-heading"), locale: await getActionLocale() });
+    }
+  }
 
   const now = new Date();
   let submittedAt: Date | null = step.submittedAt;

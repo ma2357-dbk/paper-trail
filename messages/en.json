@@ -299,7 +299,8 @@
       "reset": "Reset to not started",
       "rejected": "It was rejected",
       "rejectedLabel": "What did the office say?",
-      "rejectedPlaceholder": "e.g. the lease is missing a stamp"
+      "rejectedPlaceholder": "e.g. the lease is missing a stamp",
+      "submitBlocked": "Attach the {missing, plural, one {# missing document} other {# missing documents}} under “What to bring” before you submit."
     },
     "corrections": {
       "heading": "Recent corrections",
