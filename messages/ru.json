@@ -259,8 +259,8 @@
       "missingLabel": "Не хватает",
       "attachLabel": "Выберите из кошелька",
       "attach": "Приложить",
-      "detach": "Убрать",
-      "detachNamed": "Убрать {name}",
+      "detach": "Открепить",
+      "detachNamed": "Открепить {name} от этого шага",
       "addToWallet": "Добавить в кошелёк"
     },
     "waiting": {
