@@ -41,6 +41,7 @@ async function StepContent({ params }: PageProps<"/[locale]/journeys/[journeyId]
   await connection();
   const { journeyId, stepId } = await params;
   const t = await getTranslations("steps");
+  const tDocs = await getTranslations("documents");
   const tCatalog = await getTranslations("catalog");
   const format = await getFormatter();
   const nowMs = now();
@@ -173,7 +174,9 @@ async function StepContent({ params }: PageProps<"/[locale]/journeys/[journeyId]
                         <select name="documentId" className={ui.input} defaultValue={candidates[0].id}>
                           {candidates.map((d) => (
                             <option key={d.id} value={d.id}>
-                              {d.name}
+                              {d.validUntil
+                                ? `${d.name} · ${d.validUntil.getTime() < nowMs ? tDocs("expired", { date: date(d.validUntil) }) : tDocs("validUntil", { date: date(d.validUntil) })}`
+                                : d.name}
                             </option>
                           ))}
                         </select>
